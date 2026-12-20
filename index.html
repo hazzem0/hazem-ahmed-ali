@@ -96,6 +96,18 @@ html body .hero-section .hero-buttons a.btn.btn i{color:#4de1c8!important;-webki
 html body .hero-section .hero-buttons a.btn.btn svg{display:none!important}
 html body .hero-section .hero-buttons a.btn.btn:hover,html body .hero-section .hero-buttons a.btn.btn:active{background:rgba(255,201,77,.26)!important;box-shadow:0 8px 26px rgba(255,201,77,.28)!important;transform:translateY(-2px)!important}
 @media(min-width:601px){html body .hero-section .hero-buttons a.btn.btn{display:inline-flex!important;align-items:center;justify-content:center;min-height:0!important;padding:11px 18px!important;font-size:.9rem!important;white-space:nowrap}html body .hero-buttons{gap:.85rem!important}}
+
+/* v42: stability + performance (iOS) */
+.aur{mix-blend-mode:normal!important}
+@media(hover:none){.aur{display:none!important}}
+.offscr,.offscr *,.offscr *::before,.offscr *::after{animation-play-state:paused!important}
+.hero-content>*,.hero-visual-card>*{animation-fill-mode:backwards!important}
+
+/* ring spins by transform (compositor), static glow -> no clipped line */
+html body .hero-visual-card>.hero-image-frame{background:none!important;animation-name:up!important;animation-iteration-count:1!important;animation-fill-mode:backwards!important;box-shadow:0 0 26px 3px rgba(255,201,77,.42)!important;isolation:isolate;overflow:hidden;position:relative}
+html body .hero-visual-card>.hero-image-frame::before{content:"";position:absolute;inset:-30%;z-index:0;background:conic-gradient(#6e5a30,#ffc94d,#fff0bf,#e09a12,#57482a,#b89a5a,#6e5a30);animation:ringrot 7s linear infinite;will-change:transform}
+html body .hero-visual-card>.hero-image-frame .hero-profile-img{position:relative;z-index:1}
+@keyframes ringrot{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body><div id="intro" aria-hidden="true" dir="ltr"><h4><i style="animation-delay:0.15s">H</i><i style="animation-delay:0.21s">a</i><i style="animation-delay:0.27s">z</i><i style="animation-delay:0.33s">e</i><i style="animation-delay:0.39s">m</i><i class="sp"></i><i style="animation-delay:0.51s">A</i><i style="animation-delay:0.57s">h</i><i style="animation-delay:0.63s">m</i><i style="animation-delay:0.69s">e</i><i style="animation-delay:0.75s">d</i><i class="sp"></i><i class="al" style="animation-delay:0.87s">A</i><i class="al" style="animation-delay:0.93s">l</i><i class="al" style="animation-delay:0.99s">i</i></h4><div class="ln"></div><p>PORTFOLIO</p></div>
@@ -2887,7 +2899,7 @@ var els=[sec.querySelector('.section-eyebrow'),sec.querySelector('h2'),sec.query
 new MutationObserver(function(){var t=document.documentElement.dir==='rtl'?ar:en;els.forEach(function(e,i){e.textContent=t[i]})}).observe(document.documentElement,{attributes:true,attributeFilter:['dir']})}
 })();</script><script>(function(){function fit(){var r=document.querySelector('.hero-role');if(!r)return;r.style.fontSize='';if(innerWidth>600)return;var fs=16;r.style.fontSize=fs+'px';while(fs>8&&r.scrollWidth>r.clientWidth+.5){fs-=.25;r.style.fontSize=fs+'px'}}
 var r=document.querySelector('.hero-role');if(!r)return;fit();addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-new MutationObserver(fit).observe(r,{childList:true,characterData:true,subtree:true})})();</script></body>
+new MutationObserver(fit).observe(r,{childList:true,characterData:true,subtree:true})})();</script><script>(function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('offscr',!e.isIntersecting)})},{rootMargin:'160px'});document.querySelectorAll('.hub,.hzg,.ticker-track,.tick').forEach(function(n){io.observe(n)})})();</script></body>
 </html><div class="aur" aria-hidden="true"></div><script>(function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 addEventListener('pointermove',function(e){var a=document.querySelector('.aur');a.style.setProperty('--gx',e.clientX+'px');a.style.setProperty('--gy',e.clientY+'px');
